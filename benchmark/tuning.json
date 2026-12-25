@@ -1,0 +1,625 @@
+[
+ {
+  "query": "kobieta prosi, żeby przestali się kłócić, gdy miasto cierpi z powodu zarazy",
+  "language": "pl",
+  "book": "krol-edyp",
+  "start": 46516,
+  "opening": "Jokasta: Czemuż, nieszczęśni, jątrzycie się słowy?\nNie wstyd"
+ },
+ {
+  "query": "nieszczęśliwie zakochany porównuje się do nieboszczyka",
+  "language": "pl",
+  "book": "do-trupa",
+  "start": 0,
+  "opening": "Leżysz zabity i jam też zabity,\nTy — strzałą śmierci, ja — s"
+ },
+ {
+  "query": "narzeczona żołnierza po klęsce nosi się tylko na znak smutku",
+  "language": "pl",
+  "book": "czarna-sukienka",
+  "start": 495,
+  "opening": "Gdy kochanek w sprawie bratniej\nMściwą niosąc broń,\nPrzy roz"
+ },
+ {
+  "query": "gdy biedacy obejmują urzędy, żeby się wzbogacić, kraj upada",
+  "language": "pl",
+  "book": "platon-panstwo",
+  "start": 454476,
+  "opening": "A jeżeli się do rządów zabiorą ludzie ubodzy i jeśli łaknący"
+ },
+ {
+  "query": "powódź i błoto na końcu świata zabierają krucyfiksy",
+  "language": "pl",
+  "book": "hymny-dies-irae",
+  "start": 6114,
+  "opening": "I płyną, płyną te milczące krzyże\nrazem z ruchomym, wielkim "
+ },
+ {
+  "query": "opis wschodu słońca nad miastem",
+  "language": "pl",
+  "book": "tuwim-helios",
+  "start": 0,
+  "opening": "A na krańcu dalekiej ulicy\nZarumienił się świt złotolicy!\nZa"
+ },
+ {
+  "query": "nikt nie słucha ostrzeżeń proroka",
+  "language": "pl",
+  "book": "asnyk-glos-wolajacy-na-puszczy",
+  "start": 0,
+  "opening": "Czasami doleci z burzą\nDo uszu bezmyślnej tłuszczy,\nDo wodzó"
+ },
+ {
+  "query": "dziwne marzenie senne o ucieczce z matką przez miasto, gdzie grasował potwór",
+  "language": "pl",
+  "book": "grzegorzewska-stancja-w-siemianowicach",
+  "start": 0,
+  "opening": "We śnie biegnę z mamą przez Bytowski Park,\nw którym wampir p"
+ },
+ {
+  "query": "świadek opowiada o pojedynku, w którym zginął młody człowiek",
+  "language": "pl",
+  "book": "romeo-i-julia",
+  "start": 65354,
+  "opening": "Starli się w okamgnieniu i nim szpadę\nWyjąć zdołałem, by wst"
+ },
+ {
+  "query": "żona chłopa zastanawia się nad pójściem na służbę i pyta o zarobek",
+  "language": "pl",
+  "book": "dabrowska-dzikie-ziele",
+  "start": 38732,
+  "opening": "Namyśliła się i rzekła poważnie:\n— Żeli się zgodziemy na ord"
+ },
+ {
+  "query": "samotna staruszka z mniejszości narodowej wygląda, jakby miała odfrunąć",
+  "language": "pl",
+  "book": "maliszewski-zdania-na-wypadek-stara-niemka",
+  "start": 0,
+  "opening": "Stara Niemka włóczy się po miasteczku\nz pustą torbą na zakup"
+ },
+ {
+  "query": "dwaj znajomi rozmawiają, czy szpetne zwierzę nosi w środku drogocenny kamień",
+  "language": "pl",
+  "book": "ropucha",
+  "start": 12088,
+  "opening": "— Kiedy taka brzydka. Prawdziwy okaz.\n— Znajdziesz więcej ta"
+ },
+ {
+  "query": "nudny kaznodzieja usypia publiczność",
+  "language": "pl",
+  "book": "syzyfowe-prace",
+  "start": 317112,
+  "opening": "Ksiądz ten był chudy i mały, mówił głosem cichutkim, jednost"
+ },
+ {
+  "query": "chłop w bajce utknął wysoko w chmurach i nie wie, jak wrócić",
+  "language": "pl",
+  "book": "matys-co-nigdy-prawda-nie-bylo-ani-nie-bedzie",
+  "start": 3347,
+  "opening": "— Nie bedym ino po niebie ch[u]odziył, ba trza zéjść na dół."
+ },
+ {
+  "query": "widok z góry na przystań, wszystko wydaje się maleńkie",
+  "language": "pl",
+  "book": "latarnik",
+  "start": 15422,
+  "opening": "Z drugiej strony balkonu widział Skawiński, jak na dłoni, As"
+ },
+ {
+  "query": "autor tłumaczy się, że jego książka mogła być lepiej napisana",
+  "language": "pl",
+  "book": "conrad-mlodosc-i-inne-opowiadania-przedmowa-autora",
+  "start": 5607,
+  "opening": "Co zaś do „realności” opowiadania, muszą już o niej zadecydo"
+ },
+ {
+  "query": "sztuczny człowiek stworzony do ciężkiej pracy ucieka z dzielnicy żydowskiej",
+  "language": "pl",
+  "book": "szlengel-ostatnia-legenda-o-golemie",
+  "start": 859,
+  "opening": "Glina w szmatach i płótnach\nbryła ciężka i smutna\nUciekłem —"
+ },
+ {
+  "query": "wyznanie przywiązania do kraju urodzenia",
+  "language": "pl",
+  "book": "katechizm-polskiego-dziecka-ziemia-rodzinna",
+  "start": 0,
+  "opening": "Całym mym sercem, duszą niewinną\nKocham tę świętą ziemię rod"
+ },
+ {
+  "query": "człowiek dusi się przy zwłokach i marzy, żeby wyjść",
+  "language": "pl",
+  "book": "berenice",
+  "start": 16447,
+  "opening": "Całe wnętrze komnaty tchnęło śmiercią, lecz osobliwy zaduch "
+ },
+ {
+  "query": "morderca regularnie podgląda śpiącego dziadka",
+  "language": "pl",
+  "book": "serce-oskarzycielem",
+  "start": 2889,
+  "opening": "Owóż — wyznajcie, że staruch — zaprawdę — musiałby chyba pos"
+ },
+ {
+  "query": "para ogląda w nocy gwiazdozbiory",
+  "language": "pl",
+  "book": "fiedorczuk-ramie-oriona",
+  "start": 525,
+  "opening": "Czarna śmierć pulsuje cicho pomiędzy gwiazdami,\n„Koło biegun"
+ },
+ {
+  "query": "dziewczynka obraża się na swoją zabawkę, że milczy",
+  "language": "pl",
+  "book": "kwiaty-idalki",
+  "start": 13692,
+  "opening": "— Czy pamiętasz, co mi miałaś dziś powiedzieć? — spytała Ida"
+ },
+ {
+  "query": "nowy parobek dopiero uczy się pracy w gospodarstwie",
+  "language": "pl",
+  "book": "chlopi-czesc-trzecia-wiosna",
+  "start": 280185,
+  "opening": "Tylko u Borynów szło wszystko jak zwyczajnie, wolniej jeno n"
+ },
+ {
+  "query": "tułacz, któremu nigdy nie udało się nigdzie zamieszkać",
+  "language": "pl",
+  "book": "latarnik",
+  "start": 6594,
+  "opening": "Miał on nieszczęście, że ilekroć rozbił gdzie namiot i rozni"
+ },
+ {
+  "query": "starszy rozważny człowiek powinien godzić sąsiadów",
+  "language": "pl",
+  "book": "rej-zywot-czlowieka-poczciwego",
+  "start": 575659,
+  "opening": "Także też gdy widzi, jakie zaburzenie a niepotrzebne zaścia "
+ },
+ {
+  "query": "pieśń wielkanocna o tym, jak Chrystus pokonał szatana",
+  "language": "pl",
+  "book": "bogurodzica",
+  "start": 328,
+  "opening": "Nas dla wstał z martwych syn boży.\nWierzyż w to, człowiecze "
+ },
+ {
+  "query": "owad ląduje, krążąc w powietrzu",
+  "language": "pl",
+  "book": "grabinski-ksiega-ognia-pirotechnik",
+  "start": 854,
+  "opening": "szmaragdowo-purpurowy bąk zawahał się na chwilę, zakołysał i"
+ },
+ {
+  "query": "pocieszenie dla wdowca, który chciałby odzyskać ukochaną z zaświatów",
+  "language": "pl",
+  "book": "piesni-ksiegi-wtore-piesn-vi",
+  "start": 310,
+  "opening": "Godno płaczu nieszczęście i twoja przygoda,\nO zacny wojewoda"
+ },
+ {
+  "query": "uciśniony naród marzy o powstaniu i zbrojnej zemście",
+  "language": "pl",
+  "book": "lange-swemu-pokoleniu",
+  "start": 357,
+  "opening": "Straszliwa żądza cudów piersi nam rozdziera:\nWiduje białe or"
+ },
+ {
+  "query": "prośba, by pierwszy człowiek wprowadził nas do raju",
+  "language": "pl",
+  "book": "bogurodzica",
+  "start": 647,
+  "opening": "Adamie, ty boży kmieciu,\nTy siedzisz u Boga [w] wiecu.\nDomie"
+ },
+ {
+  "query": "wiosenne święto, dom przystrojony roślinami",
+  "language": "pl",
+  "book": "konopnicka-zielone-swiatki",
+  "start": 0,
+  "opening": "Nasza izba umajona,\nTatarakiem obstawiona,\nTatarakiem, wodną"
+ },
+ {
+  "query": "ktoś radzi, jak zmienić czarnego następcę tronu w bladego, żeby wydostać się z więzienia",
+  "language": "pl",
+  "book": "hugh-lofting-doktor-dolittle-i-jego-zwierzeta",
+  "start": 66470,
+  "opening": "— Nie znam się na tym — burknęła niecierpliwie Polinezja. — "
+ },
+ {
+  "query": "absurdalne uzasadnienie deportacji ludności",
+  "language": "pl",
+  "book": "pilecki-raport-w",
+  "start": 57667,
+  "opening": "Postanowiono więc Polaków wywieźć. Tłumaczono to tym, że tak"
+ },
+ {
+  "query": "ktoś obiecuje, że szybko znajdzie mi narzeczoną",
+  "language": "pl",
+  "book": "pamiatki-soplicy-ozenienie-sie-moje",
+  "start": 7079,
+  "opening": "Mam twoje słowo, spodziewam się, że i tam je otrzymam; ani s"
+ },
+ {
+  "query": "rozumnych ludzi jest bardzo mało, bo to wymaga wysiłku",
+  "language": "pl",
+  "book": "satyry-czesc-druga-medrek",
+  "start": 2070,
+  "opening": "Natura wszystkim matką, nikomu macochą.\nCi więc, co się uwod"
+ },
+ {
+  "query": "umarły ma lepiej niż zakochany, bo już niczego nie doświadcza",
+  "language": "pl",
+  "book": "do-trupa",
+  "start": 307,
+  "opening": "Ty jednak milczysz, a mój język kwili,\nTy nic nie czujesz, j"
+ },
+ {
+  "query": "kobieta skarży się, że ukochany woli sławę i walkę od niej",
+  "language": "pl",
+  "book": "rolicz-lieder-na-balu",
+  "start": 0,
+  "opening": "Ty mnie nie kochasz — mówiła z goryczą,\nChłodnym wachlarzem "
+ },
+ {
+  "query": "rycerz cieszy się, że zabierze narzeczoną, i zaraz robi mu się głupio",
+  "language": "pl",
+  "book": "krzyzacy-tom-pierwszy",
+  "start": 589324,
+  "opening": "Teraz jechać mu tylko do Spychowa i brać Danuśkę jak swoją, "
+ },
+ {
+  "query": "arystokratka na próżno próbuje uwieść starszego mężczyznę",
+  "language": "pl",
+  "book": "ojciec-goriot",
+  "start": 40824,
+  "opening": "Miała ona niekłamaną chętkę zbałamucić go na swój własny rac"
+ },
+ {
+  "query": "rodzeństwo rozmawia po cichu o przygarniętej dziewczynce podczas jej występu",
+  "language": "pl",
+  "book": "montgomery-ania-z-zielonego-wzgorza",
+  "start": 513570,
+  "opening": "— Marylo, chyba się cieszysz, że ją zatrzymaliśmy? — szepnął"
+ },
+ {
+  "query": "właścicielka broni swojego pupila przed ważnym politykiem",
+  "language": "pl",
+  "book": "rak-male-zwierzatka",
+  "start": 32894,
+  "opening": "Widząc, co się dzieje, pani Eliza wypadła na zewnątrz i wykr"
+ },
+ {
+  "query": "spotkanie z duchem przyjaciela w zaświatach",
+  "language": "pl",
+  "book": "boska-komedia-czysciec",
+  "start": 8450,
+  "opening": "Ja kocham ciebie, tak jak niegdyś w ciele,\nNiemniej i teraz "
+ },
+ {
+  "query": "skąpiec boi się, że przez gadanie dzieci ktoś go zamorduje dla pieniędzy",
+  "language": "pl",
+  "book": "skapiec",
+  "start": 15127,
+  "opening": "Eliza: Nie unoś się, ojcze.\nHarpagon: To nie do wiary, że wł"
+ },
+ {
+  "query": "żart z człowieka z ogromnym nosem, który mógłby służyć za zegar",
+  "language": "pl",
+  "book": "fraszki-ksiegi-pierwsze-na-slase",
+  "start": 0,
+  "opening": "Stań ku słońcu, a rozdziew gębę, panie Ślasa,\nA już nie będz"
+ },
+ {
+  "query": "krytyka panów, którzy upierają się przy poddaństwie chłopów",
+  "language": "pl",
+  "book": "przestrogi-dla-polski",
+  "start": 180714,
+  "opening": "Szlachta Polska w takim zacięciu obstaje przy tej nierozumne"
+ },
+ {
+  "query": "pokolenie doświadczone przez przegrane walki i obozy zagłady",
+  "language": "pl",
+  "book": "stroinski-po-huraganach-szarz-tetniacych-w-strzalach-zm-1944",
+  "start": 437,
+  "opening": "Krwawiliśmy długo na straconych szańcach\nręką Boga rzucani n"
+ },
+ {
+  "query": "zjawa przedstawia się staremu skąpcowi w święta",
+  "language": "pl",
+  "book": "dickens-opowiesc-wigilijna",
+  "start": 47336,
+  "opening": "— Czy ty jesteś tym duchem, którego przyjście mi zapowiedzia"
+ },
+ {
+  "query": "ludzie biorą uczonego medyka za maga",
+  "language": "pl",
+  "book": "legendy-warszawskie-bazyliszek",
+  "start": 13494,
+  "opening": "Nie był to, prawdę mówiąc, czarownik, tylko wielce znamienit"
+ },
+ {
+  "query": "stary dowódca ochoczo szykuje się do bitwy i żartuje z wroga",
+  "language": "pl",
+  "book": "potocki-transakcja-wojny-chocimskiej",
+  "start": 225132,
+  "opening": "A ten skoro nabożne modlitwy odprawi,\nWstawszy z kolan na no"
+ },
+ {
+  "query": "dwaj obcy ludzie z różnych krajów dzielą się jednym napojem",
+  "language": "pl",
+  "book": "soltys-co-sie-robi-gdy-sie-wydalo-ksiazke",
+  "start": 8934,
+  "opening": "Czym właściwie może mnie zarazić? Starością, czeszczyzną? A "
+ },
+ {
+  "query": "oficer ogląda z daleka twierdzę przeciwnika",
+  "language": "pl",
+  "book": "nie-boska-komedia",
+  "start": 49388,
+  "opening": "Przechrzta: On sam, JW. Panie — dopiero od tygodnia do nas p"
+ },
+ {
+  "query": "kobiecie radzą, żeby zapytała o zaginionego starego żebraka",
+  "language": "pl",
+  "book": "buda-o-przytulku-skarb-matki",
+  "start": 2683,
+  "opening": "— A, do rodziny go wysłałam, a ni ma go — a ona ciągle wi, ż"
+ },
+ {
+  "query": "prośba, by pochować kogoś na pustkowiu w upale",
+  "language": "pl",
+  "book": "hymny-swiety-boze-swiety-mocny",
+  "start": 4706,
+  "opening": "Tam, gdzie ten parów\nsączy resztkami wody,\ngdzie ten wądolec"
+ },
+ {
+  "query": "upalny sad i spalona trawa, w której szuka się plonu",
+  "language": "pl",
+  "book": "trzebinski-ta-chwila",
+  "start": 0,
+  "opening": "W oślepiających zygzakach gałęzi stoi powietrza niebo\nkażda "
+ },
+ {
+  "query": "król uwalnia jeńca i pyta go o wielki drewniany posąg",
+  "language": "pl",
+  "book": "wergiliusz-eneida",
+  "start": 40531,
+  "opening": "Wzruszeni łzami, trwogę porzucić mu każem\nO życie; pierwszy "
+ },
+ {
+  "query": "przysięga, że nie oddamy kraju i języka zaborcom",
+  "language": "pl",
+  "book": "rota",
+  "start": 366,
+  "opening": "Nie będzie Niemiec pluł nam w twarz,\nNi dzieci nam germanił,"
+ },
+ {
+  "query": "dwie kobiety kłócą się o to, która ma złą reputację",
+  "language": "pl",
+  "book": "moralnosc-pani-dulskiej",
+  "start": 51638,
+  "opening": "Juliasiewiczowa: O każdym mówią.\nDulska: O tobie mówią to, c"
+ },
+ {
+  "query": "urwis bezczelnie tłumaczy, czemu znęcał się nad zwierzakiem",
+  "language": "pl",
+  "book": "przygody-tomka-sawyera",
+  "start": 136929,
+  "opening": "— A teraz powiedz mi, czemu tak postąpiłeś z tym biednym stw"
+ },
+ {
+  "query": "silne emocje to choroba, która odbiera rozum",
+  "language": "pl",
+  "book": "o-poprawie-rzeczypospolitej",
+  "start": 81080,
+  "opening": "Grecy takie namiętności zowią pathe, to jest cierpienia; bo "
+ },
+ {
+  "query": "noc, rośliny odbijają się w wodzie jak ryby",
+  "language": "pl",
+  "book": "gajcy-noc",
+  "start": 0,
+  "opening": "Czy w śnie daremnym, w przypomnieniu\nleżę pod światłem, co j"
+ },
+ {
+  "query": "dziewczyna ucieka przed zalotnikami i zamyka się za meblami",
+  "language": "pl",
+  "book": "sklepy-cynamonowe-noc-wielkiego-sezonu",
+  "start": 10971,
+  "opening": "Dom otwierał się przed nim, izba za izbą, komora za komorą, "
+ },
+ {
+  "query": "odpoczywaj przytulony do piersi i śnij o umarłych",
+  "language": "pl",
+  "book": "na-wawel-na-wawel",
+  "start": 337,
+  "opening": "Przyłóż usta do nich\nI słodycz wysysaj,\nNa ich łonie głowę\nD"
+ },
+ {
+  "query": "mężczyzna kocha umierającą kobietę i czuwa przy niej w mroku",
+  "language": "pl",
+  "book": "lesmian-po-ciemku",
+  "start": 0,
+  "opening": "Po ciemku, po ciemku łkasz,\nBezradność twych łez rozumiem!\nS"
+ },
+ {
+  "query": "powóz z listami nadjeżdża jesienią drogą",
+  "language": "pl",
+  "book": "wspomnienia-niebieskiego-mundurka",
+  "start": 190445,
+  "opening": "Odzywa się wreszcie głos trąbki — głos jękliwy, żałosny do o"
+ },
+ {
+  "query": "poeta na obczyźnie cierpi z powodu zależności od bogatych",
+  "language": "pl",
+  "book": "boska-komedia-wstep",
+  "start": 14538,
+  "opening": "Obyczaj dworski i duma gibelińskich panów, z którymi nie móg"
+ },
+ {
+  "query": "służąca przeprasza, że zasnęła w cudzym pokoju",
+  "language": "pl",
+  "book": "mala-ksiezniczka",
+  "start": 69766,
+  "opening": "— Ja dyć nie chciałam tego zrobić, łaskawa panienko — bronił"
+ },
+ {
+  "query": "kobieta gotuje kolację i przeczuwa nieszczęście",
+  "language": "pl",
+  "book": "domanska-dzwony",
+  "start": 11066,
+  "opening": "Rozpaliła ogień na kominie, przystawiła garnki z wieczerzą. "
+ },
+ {
+  "query": "kochanek wypytuje dziewczynę o poprzednie romanse",
+  "language": "pl",
+  "book": "orwell-rok-1984",
+  "start": 218907,
+  "opening": "— Robiłaś to już kiedyś?\n— Oczywiście. Setki razy. No, w każ"
+ },
+ {
+  "query": "zmysłowość istniejąca przed światem niszczy niewinność",
+  "language": "pl",
+  "book": "nalepinski-milosc",
+  "start": 341,
+  "opening": "Jam była, zanim słońce światłem trysło\nI tęsknym splotem oga"
+ },
+ {
+  "query": "wyrąb lasu, robotnicy ścinają i wywożą drzewa",
+  "language": "pl",
+  "book": "w-porebie",
+  "start": 10776,
+  "opening": "Ogarniał rozpalonym wzrokiem cały obszar poręby, po której k"
+ },
+ {
+  "query": "dusza w czyśćcu tłumaczy, za jaką winę odbywała karę",
+  "language": "pl",
+  "book": "boska-komedia-czysciec",
+  "start": 119976,
+  "opening": "Wiedz, te dwa grzechy, których względna sprzeczność\nŁączy je"
+ },
+ {
+  "query": "panna ze złością zwraca pieniądze gościowi i każe mu się wynosić",
+  "language": "pl",
+  "book": "beniowski-dalsze-piesni",
+  "start": 183096,
+  "opening": "Na to Aniela: — „W imię Pana Boga,\nJa mu to złoto czarne odd"
+ },
+ {
+  "query": "samotny władca widzi w ciemności płonące budynki",
+  "language": "pl",
+  "book": "noc-listopadowa",
+  "start": 32142,
+  "opening": "wypędza obydwóch\nW. Książę: Ja sam — — skąd czekać mnie zwia"
+ },
+ {
+  "query": "olbrzym ćwiczy głos i mięśnie",
+  "language": "pl",
+  "book": "gargantua-i-pantagruel",
+  "start": 156804,
+  "opening": "Aby sobie wyćwiczyć klatkę piersiową i płuca, krzyczał jak w"
+ },
+ {
+  "query": "pszczelarz zostaje wybrany na władcę",
+  "language": "pl",
+  "book": "stara-basn-tom-trzeci",
+  "start": 114905,
+  "opening": "— Rozkazuj i rządź ! — zaczęto wołać ze wszech stron. — Niec"
+ },
+ {
+  "query": "żołnierz wstydzi się, że nie zna języka uczonych",
+  "language": "pl",
+  "book": "pamiatki-soplicy-pan-dzierzanowski",
+  "start": 2787,
+  "opening": "Nadrabiał ci fantazją, bo mocno go to sromało, że on jeden z"
+ },
+ {
+  "query": "bydło zamknięte w pociągu czeka nocą na transport",
+  "language": "pl",
+  "book": "dzien-jak-co-dzien-smierc",
+  "start": 0,
+  "opening": "napisano stacja towarowa\nnapisano magazyn\ndźwig i winda zwie"
+ },
+ {
+  "query": "człowiek wpada w szał, gdy słyszy uliczną muzykę",
+  "language": "pl",
+  "book": "katarynka",
+  "start": 5162,
+  "opening": "Gdy mecenas usłyszał na ulicy katarynkę, przyśpieszał kroku "
+ },
+ {
+  "query": "dziewczyna wspomina przygotowania do powstania, w którym zginęło jej rodzeństwo",
+  "language": "pl",
+  "book": "piekna-jak-jagoda",
+  "start": 297,
+  "opening": "Gdy dwóch braci kmieci,\nMój kochanek trzeci,\nPoszli w krwawe"
+ },
+ {
+  "query": "więźniowie rabują bagaże nowo przybyłych do obozu",
+  "language": "pl",
+  "book": "borowski-prosze-panstwa-do-gazu",
+  "start": 21562,
+  "opening": "Nasi chłopcy, fryzjerzy z Zauny, pozbawiają je całkowicie wł"
+ },
+ {
+  "query": "kobieta zmieniła kolor fryzury i marzy o świecie bez podziałów",
+  "language": "pl",
+  "book": "braun-wytwornia-blondynek",
+  "start": 612,
+  "opening": "Ja też się utleniłam,\nNo cóż, taka moda.\nWychodząc, pomyślał"
+ },
+ {
+  "query": "wieś buntuje się przeciwko nowemu właścicielowi ziemskiemu",
+  "language": "pl",
+  "book": "slowo-o-jakobie-szeli",
+  "start": 36244,
+  "opening": "Dość nas łaska pańska źgła!\nNie oddamy ani źdźbła!\nWprzódy c"
+ },
+ {
+  "query": "pieśń o powrocie wojska i odzyskaniu niepodległości",
+  "language": "pl",
+  "book": "mazurek-dabrowskiego",
+  "start": 0,
+  "opening": "Jeszcze Polska nie zginęła,\nKiedy my żyjemy.\nCo nam obca prz"
+ },
+ {
+  "query": "piosenka młodych żołnierzy idących do boju",
+  "language": "pl",
+  "book": "szczepanski-chlopcy-silni-jak-stal",
+  "start": 0,
+  "opening": "Chłopcy silni jak stal,\noczy patrzą się w dal,\nnic nie zrobi"
+ },
+ {
+  "query": "mokry wieczór w mieście, światła aut",
+  "language": "pl",
+  "book": "dzien-jak-co-dzien-dzisiaj-verdun",
+  "start": 0,
+  "opening": "samochody planety świecące deszcz stał ukosem\nprzechodnie w "
+ },
+ {
+  "query": "uwodzicielka zaprasza do miłosnej nocy",
+  "language": "pl",
+  "book": "zawistowska-herodiada",
+  "start": 0,
+  "opening": "Czy wiesz, co rozkosz?... Czy cię nie poruszy\nSzept bladych "
+ },
+ {
+  "query": "niektóre rzeczy trudno opisać słowami, ale trzeba próbować mimo krytyki",
+  "language": "pl",
+  "book": "norwid-czarne-kwiaty",
+  "start": 890,
+  "opening": "Są wszelako w księdze żywota i wiedzy ustępy takie, dla któr"
+ },
+ {
+  "query": "rady dla dziewczyny, żeby pracowała rękami i poświęcała się dla kraju",
+  "language": "pl",
+  "book": "katechizm-polskiego-dziecka-do-polskiej-dzieweczki",
+  "start": 346,
+  "opening": "Kochaj wrzeciono, bo przy wrzecionie\nSiedziała nieraz pani w"
+ },
+ {
+  "query": "żart o kimś, kto lubi samicę, a lęka się samca",
+  "language": "pl",
+  "book": "fraszki-ksiegi-wtore-do-tegoz-albo-z-nas-szydzisz-albo-sam-w",
+  "start": 0,
+  "opening": "Albo z nas szydzisz, albo sam wiłujesz,\nKota się boisz, a ko"
+ }
+]

@@ -1,0 +1,50 @@
+[project]
+name = "quilldex"
+version = "1.0.0"
+description = "Search Polish literature by meaning"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+dependencies = [
+    "httpx>=0.28",
+    "lxml>=6.0",
+    "numpy>=2.2",
+    "tokenizers>=0.22",
+]
+
+[project.optional-dependencies]
+model = [
+    "huggingface-hub>=1.0",
+    "safetensors>=0.5",
+    "torch>=2.9",
+    "transformers>=5.0",
+]
+dev = [
+    "pytest>=8.4",
+    "ruff>=0.14",
+]
+
+[build-system]
+requires = ["setuptools>=80"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["quilldex"]
+
+[tool.setuptools.package-data]
+quilldex = ["*.json"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+extend-exclude = ["data"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+ignore = ["RUF001", "RUF002", "RUF003"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/test_model.py" = ["E402"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
