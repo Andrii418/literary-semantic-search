@@ -23,7 +23,7 @@ export async function json<Result>(path: string): Promise<Result> {
   return JSON.parse(await readFile(path, "utf-8")) as Result;
 }
 
-export async function local(): Promise<{ engine: Engine; manifest: Manifest; catalogue: Catalogue }> {
+export async function local(): Promise<{ engine: Engine; catalogue: Catalogue }> {
   const manifest = await json<Manifest>(resolve(DATA, "manifest.json"));
   const contents = await Promise.all(
     Object.entries(manifest.files).map(async ([name, { path, bytes }]) => [name, await read(path, 0, bytes)]),
@@ -39,5 +39,5 @@ export async function local(): Promise<{ engine: Engine; manifest: Manifest; cat
     return Float32Array.from(output.vector.data as Float32Array);
   };
   const engine = assemble(manifest, files, run, read);
-  return { engine, manifest, catalogue: JSON.parse(new TextDecoder().decode(files.catalogue)) };
+  return { engine, catalogue: JSON.parse(new TextDecoder().decode(files.catalogue)) };
 }

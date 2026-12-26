@@ -5,7 +5,7 @@ import { Check } from "./components/check";
 import { Essay } from "./components/essay";
 import { Look, Quill } from "./components/icons";
 import { Search } from "./components/search";
-import { useCatalogue, useFirstVisit, useMeasures, useProgress } from "./hooks";
+import { useCatalogue, useFirstVisit, useManifest, useProgress } from "./hooks";
 import { filled, grouped, texts } from "./i18n";
 import { startingLanguage, startingLook, remember } from "./settings";
 
@@ -18,7 +18,7 @@ export function App() {
   const [{ mode, places }, go] = useAddress();
   const progress = useProgress();
   const catalogue = useCatalogue();
-  const measures = useMeasures();
+  const manifest = useManifest();
   const firstVisit = useFirstVisit();
   const t = texts[language];
 
@@ -45,7 +45,8 @@ export function App() {
     document.getElementById(`tab-${next}`)?.focus();
   };
 
-  const size = measures && Math.round(measures.bytes / 1_000_000);
+  const bytes = manifest && Object.values(manifest.files).reduce((sum, file) => sum + file.bytes, 0);
+  const size = bytes && Math.round(bytes / 1_000_000);
   const note = size && firstVisit && progress.total === 0 ? filled(t.firstTime, { size }) : undefined;
   const shared = { language, catalogue, progress };
   const panels = {
@@ -89,8 +90,8 @@ export function App() {
           <h1>{t.headline}</h1>
           <p>
             {filled(t.lead, {
-              passages: measures ? grouped(measures.passages, language) : "…",
-              works: measures ? grouped(measures.works, language) : "…",
+              passages: manifest ? grouped(manifest.passages, language) : "…",
+              works: manifest ? grouped(manifest.works, language) : "…",
             })}
           </p>
         </div>
@@ -124,7 +125,7 @@ export function App() {
           ))}
           <p className="private">{t.private}</p>
         </div>
-        <About language={language} measures={measures} />
+        <About language={language} size={size} />
       </main>
       <footer>
         <p>

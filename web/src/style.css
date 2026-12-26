@@ -818,8 +818,6 @@ progress::-moz-progress-bar {
 }
 
 .about {
-  display: grid;
-  gap: clamp(40px, 5vw, 60px);
   padding-block: clamp(44px, 6vw, 76px);
 }
 
@@ -828,35 +826,20 @@ progress::-moz-progress-bar {
   font: 500 clamp(23px, 2.8vw, 30px) / 1.2 var(--read);
 }
 
-.about-steps,
-.about-skills {
+.about dl {
   display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 26px clamp(24px, 4vw, 48px);
 }
 
-.about-steps {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-.about-skills {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.about dt,
-.about h3 {
+.about dt {
   margin-block-end: 5px;
   font: 600 17px/1.4 var(--ui);
 }
 
-.about dd,
-.about li {
+.about dd {
   color: var(--cloth-soft);
   text-wrap: pretty;
-}
-
-.about li {
-  padding-block: 10px;
-  border-block-start: 1px solid var(--cloth-line);
 }
 
 footer {
@@ -938,7 +921,7 @@ footer {
     content: "\2002·\2002";
   }
 
-  .about-steps {
+  .about dl {
     grid-template-columns: minmax(0, 1fr);
   }
 }
@@ -1018,9 +1001,5 @@ footer {
     gap: 12px;
     margin-inline: calc(-0.5 * var(--side));
     padding: 16px calc(0.5 * var(--side));
-  }
-
-  .about-skills {
-    grid-template-columns: minmax(0, 1fr);
   }
 }

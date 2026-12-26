@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import * as engine from "./engine/client";
 import { CACHE } from "./engine/files";
-import type { Catalogue, Manifest, Measures, Progress, Timed } from "./engine/types";
+import type { Catalogue, Manifest, Progress, Timed } from "./engine/types";
 
 export async function readData<Result>(path: string): Promise<Result> {
   const response = await fetch(`${import.meta.env.BASE_URL}data/${path}`);
@@ -25,7 +25,7 @@ export function useData<Result>(path: string): Result | null {
 }
 
 export const useCatalogue = () => useData<Catalogue>("catalogue.json");
-export const useMeasures = () => useData<Measures>("measures.json");
+export const useManifest = () => useData<Manifest>("manifest.json");
 
 export function useProgress(): Progress {
   const [progress, setProgress] = useState<Progress>({ loaded: 0, total: 0, ready: false });

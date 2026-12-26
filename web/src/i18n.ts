@@ -38,7 +38,7 @@ const pl = {
   },
   verdictNotes: {
     exact: "Zgadza się każde słowo.",
-    close: "Zgodność: {likeness}%. Podkreślone słowa różnią się od oryginału.",
+    close: "Podkreślone słowa różnią się od oryginału.",
     partial: "Najdłuższy zgodny ciąg słów: {chain}. Podkreślona reszta nie pochodzi z tego miejsca.",
     missing:
       "Nie znaleziono go w żadnym z {works} utworów. Może pochodzić z książki, której tu nie ma, albo być zmyślony.",
@@ -106,31 +106,12 @@ const pl = {
     ],
     [
       "Uczył się od redaktorów",
-      "Gotowy polski model został dotrenowany na motywach, przypisach i streszczeniach z Wolnych Lektur, żeby lepiej rozumiał dawną polszczyznę i wiersze.",
+      "Gotowy polski model został dotrenowany na motywach, przypisach i streszczeniach, które do książek napisali redaktorzy Wolnych Lektur.",
     ],
     [
       "Liczy na Twoim urządzeniu",
       "Model i skompresowany indeks mają razem {size}\u00a0MB i działają w przeglądarce. Nie ma serwera, który czyta pytania.",
     ],
-  ],
-  skillsTitle: "Co potrafi, a czego nie",
-  skills: [
-    {
-      title: "Radzi sobie",
-      items: [
-        "Myśli, uczucia i motywy opisane własnymi słowami.",
-        "Cytaty zapamiętane niedokładnie. W teście rozpoznał {found} z {count} zniekształconych.",
-        "Cytaty spoza biblioteki. W teście odrzucił {refused} z {strangers}.",
-      ],
-    },
-    {
-      title: "Nie radzi sobie",
-      items: [
-        "Opis jednej konkretnej sceny. Właściwy fragment trafia do pierwszej dziesiątki w {scenes}% prób.",
-        "Książki, których tu nie ma, na przykład „Ferdydurke” albo „Dżuma”.",
-        "Pytania. Pokazuje fragmenty, ale nie odpowiada i nie pisze tekstów.",
-      ],
-    },
   ],
   source: "Utwory oparte na książkach pochodzących z serwisu",
   licences: "Teksty należą do domeny publicznej albo są na licencji podanej przy fragmencie.",
@@ -172,7 +153,7 @@ const en: Dictionary = {
   },
   verdictNotes: {
     exact: "Every word matches.",
-    close: "Match: {likeness}%. The underlined words differ from the original.",
+    close: "The underlined words differ from the original.",
     partial: "Longest run of matching words: {chain}. The underlined rest does not come from this place.",
     missing:
       "It was not found in any of the {works} works. It may come from a book that is not here, or it may be made up.",
@@ -240,31 +221,12 @@ const en: Dictionary = {
     ],
     [
       "It learned from editors",
-      "A ready Polish model was fine-tuned on motifs, footnotes and summaries from Wolne Lektury, so it copes better with old Polish and verse.",
+      "A ready Polish model was fine-tuned on motifs, footnotes and summaries that the editors of Wolne Lektury wrote for the books.",
     ],
     [
       "It runs on your device",
       "The model and the compressed index take {size}\u00a0MB together and work in the browser. There is no server that reads your questions.",
     ],
-  ],
-  skillsTitle: "What it can and cannot do",
-  skills: [
-    {
-      title: "Does well",
-      items: [
-        "Thoughts, feelings and motifs described in your own words.",
-        "Quotes remembered with mistakes. In a test it recognised {found} of {count} distorted ones.",
-        "Quotes from outside the library. In a test it refused {refused} of {strangers}.",
-      ],
-    },
-    {
-      title: "Does poorly",
-      items: [
-        "One particular scene. The right passage makes the top ten in {scenes}% of tries.",
-        "Books that are not here, such as “Ferdydurke” or “The Plague”.",
-        "Questions. It shows passages, but does not answer or write texts.",
-      ],
-    },
   ],
   source: "Works based on books from",
   licences: "The texts are in the public domain or under the licence given next to the passage.",

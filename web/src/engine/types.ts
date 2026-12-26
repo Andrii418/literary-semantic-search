@@ -126,15 +126,6 @@ export interface Example {
   entries: Entry[];
 }
 
-export interface Measures {
-  passages: number;
-  works: number;
-  authors: number;
-  bytes: number;
-  scenes: number;
-  quotes: { found: number; count: number; refused: number; strangers: number };
-}
-
 export interface Progress {
   loaded: number;
   total: number;

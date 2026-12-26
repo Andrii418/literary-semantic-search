@@ -44,7 +44,6 @@ function Verdict({ result, language, catalogue }: { result: Checked; language: L
           <h2>{t.verdicts[verdict]}</h2>
           <p>
             {filled(t.verdictNotes[verdict], {
-              likeness: Math.min(99, Math.round(result.likeness * 100)),
               chain: result.chain,
               works: grouped(catalogue.works.length, language),
             })}

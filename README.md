@@ -59,48 +59,6 @@ npm run dev
 
 Then open http://localhost:5173.
 
-## How good is the search
-
-Every test searches the whole library. The 166 descriptions (134 Polish, 32 English) and the motifs come
-from authors whose books were left out of the training. The 300 quotes are drawn from the whole library.
-Each of them has one word missing, and most have two letters swapped. "In the browser" means the model and
-the vectors after compression.
-
-| Test | Starting model | After training | In the browser |
-|---|---|---|---|
-| Polish description of one passage: found in the first ten | 9.7% | 11.2% | 11.9% |
-| Polish description of one passage: found in the first fifty | 15.7% | 20.1% | 17.9% |
-| English description of one passage: found in the first ten | 34.4% | 37.5% | 40.6% |
-| Name of a motif: share of the first ten results that an editor marked with it | 8.8% | 11.7% | not measured |
-| Damaged quote: the right passage is first, by meaning alone | 62.7% | 69.3% | not measured |
-
-The tests with descriptions are strict. Out of 493,057 passages only the one that the description was
-written for counts, even when others fit as well. Keyword search finds none of the Polish ones in the first
-ten and 2.2% in the first fifty.
-
-The first five results were also rated without knowing which model had found them:
-
-| Question | | Starting model | After training |
-|---|---|---|---|
-| 12 everyday thoughts, such as "strach przed śmiercią" | results that fit | 42% | 42% |
-| | results that fit at least partly | 70% | 77% |
-| | questions with a fitting result | 10 of 12 | 10 of 12 |
-| 20 descriptions of one particular scene | results that fit | 5% | 5% |
-| | results that fit at least partly | 17% | 24% |
-| | questions with a fitting result | 3 of 20 | 3 of 20 |
-
-**Quote check.** All of 200 damaged quotes from the library were recognised in the right place, and 197 of
-200 quotes from books outside the library were refused.
-
-**Motifs.** For passages by authors left out of the training, at least one of the five suggested motifs
-agrees with the editors in 49% of cases. Always naming the five most frequent motifs gives 22%.
-
-**Quotes for an essay.** Five quotes for each of ten paragraphs were rated in the same blind way. With the
-recognised motifs 24 of 50 fit and every paragraph gets at least one that fits. Without them it is 18 of
-50, and two paragraphs are left with none. The weight of the motifs was chosen on the same ten paragraphs.
-
-Questions, ratings and results are in the [benchmark](benchmark) folder.
-
 ## How it works
 
 ```mermaid
@@ -134,8 +92,8 @@ flowchart LR
 
    Every step compares 256 questions with all passages of the batch. Gradients are cached and recomputed
    in small portions, which makes such batches fit on a laptop card with 4 GB of memory.
-3. **Blending.** The final weights are a mix of the starting and the trained model. The share, 60% of the
-   trained one, was chosen on a separate set of questions.
+3. **Blending.** The final weights mix the starting model with the trained one. The proportion, two parts
+   to three, was chosen on a separate set of questions.
 4. **Compression.** The model is stored in 8-bit numbers, 37 MB instead of 141 MB. A vector of 384 numbers
    is split into the average of its book and the difference from it. The difference is rotated and written
    in 48 bytes with optimised product quantization, which makes 27 MB for all passages instead of 379 MB.
@@ -174,13 +132,12 @@ python -m quilldex encode final final
 python -m quilldex website final final
 ```
 
-The last command writes the files in `web/public/data`. Two of them, the ready examples and the measured
-results shown on the website, are made by the search engine itself:
+The last command writes the files in `web/public/data`. The ready examples shown on the website are made by
+the search engine itself:
 
 ```
 cd web
 npm run examples
-npm run measure
 ```
 
 The search also works in the terminal, with the full vectors:
@@ -189,12 +146,6 @@ The search also works in the terminal, with the full vectors:
 python -m quilldex search "strach przed śmiercią"
 python -m quilldex search "tęsknota za krajem dzieciństwa" --author Mickiewicz --count 3
 python -m quilldex search "wyrzuty sumienia" --school
-```
-
-Their quality is measured with:
-
-```
-python -m quilldex measure final final
 ```
 
 ## Tests
@@ -214,21 +165,17 @@ npm test
 ```
 quilldex/     reading books, training, compression, building the files for the website
 web/          the website and the search engine that runs in the browser
-benchmark/    test questions, ratings and measured results
+benchmark/    questions and quotes for testing the search
 tests/        tests of the Python part
 licences/     terms of the texts, the model and the index
 ```
 
-## Limits
+## Good to know
 
-- The search is good at thoughts, feelings and motifs. It rarely finds one particular scene from a plot.
-- Training helped with quotes and motifs. The gain on descriptions is small, and with 134 questions a
-  difference of two points is within chance. The same holds for the changes caused by compression.
-- The descriptions were written, from randomly drawn passages, and the results were rated by an AI
-  assistant, not by readers.
 - The library contains only works in the public domain or under a free licence, so many books from the
-  20th century are missing. A refused quote may still come from a real book.
-- The first search downloads 69 MB. The website needs a browser from the second half of 2023 or newer.
+  20th century are missing. A quote that is not here may still come from a real book.
+- The first search downloads 69 MB. After that the files stay in the browser.
+- The website needs a browser from the second half of 2023 or newer.
 
 ## Data and licences
 

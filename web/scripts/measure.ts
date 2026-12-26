@@ -1,7 +1,4 @@
-import { writeFile } from "node:fs/promises";
-import { resolve } from "node:path";
-import type { Measures } from "../src/engine/types";
-import { DATA, json, local } from "./local";
+import { json, local } from "./local";
 
 interface Description {
   query: string;
@@ -16,7 +13,7 @@ interface Quote {
   opening: string | null;
 }
 
-const { engine, manifest, catalogue } = await local();
+const { engine, catalogue } = await local();
 const { library } = engine;
 const share = (hits: boolean[]) => hits.filter(Boolean).length / hits.length;
 
@@ -61,14 +58,3 @@ for (const { quote, book, opening } of quotes) {
 }
 console.log(`changed quotes found ${share(found).toFixed(3)} of ${found.length}`);
 console.log(`quotes from other books refused ${share(refused).toFixed(3)} of ${refused.length}`);
-
-const measures: Measures = {
-  passages: manifest.passages,
-  works: manifest.works,
-  authors: new Set(catalogue.works.flatMap((work) => work.authors)).size,
-  bytes: Object.values(manifest.files).reduce((sum, file) => sum + file.bytes, 0),
-  scenes: share(ranks.get("pl")!.map((rank) => rank < 10)),
-  quotes: { found: share(found), count: found.length, refused: share(refused), strangers: refused.length },
-};
-await writeFile(resolve(DATA, "measures.json"), JSON.stringify(measures, null, 1), "utf-8");
-console.log(measures);
