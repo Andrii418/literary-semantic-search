@@ -1,0 +1,12 @@
+[
+ {"paragraph": "Samotność bywa wyborem, ale częściej jest karą. Człowiek odrzucony przez innych traci wiarę w siebie.", "without": [1, 0, 1, 0, 1], "with": [1, 1, 1, 0, 1]},
+ {"paragraph": "Zbrodniarz nie ucieka przed karą, bo sumienie nie daje mu spokoju. Wyrzuty sumienia są gorsze niż wyrok sądu.", "without": [0, 0, 0, 0, 0], "with": [0, 1, 0, 1, 0]},
+ {"paragraph": "Praca nadaje życiu sens i uczy pokory. Kto pracuje uczciwie, zasługuje na szacunek, nawet jeśli pozostaje biedny.", "without": [1, 1, 0, 0, 0], "with": [0, 0, 1, 1, 0]},
+ {"paragraph": "Wobec śmierci wszyscy ludzie są równi. Ani władza, ani majątek nie uchronią nikogo przed jej nadejściem.", "without": [1, 1, 0, 0, 0], "with": [1, 0, 0, 0, 1]},
+ {"paragraph": "Kontakt z przyrodą przynosi ukojenie. Wśród lasów i pól człowiek zapomina o troskach i odzyskuje spokój.", "without": [1, 1, 1, 0, 0], "with": [1, 0, 1, 0, 0]},
+ {"paragraph": "Władza potrafi zepsuć nawet dobrego człowieka. Ten, kto rządzi bez kontroli, zaczyna krzywdzić innych.", "without": [0, 0, 0, 1, 1], "with": [0, 1, 0, 1, 0]},
+ {"paragraph": "Matka jest gotowa poświęcić wszystko dla swojego dziecka. Jej miłość nie stawia warunków.", "without": [0, 0, 0, 0, 0], "with": [1, 0, 1, 0, 0]},
+ {"paragraph": "Marzenia pomagają przetrwać trudne chwile, ale zderzenie z rzeczywistością bywa bolesne.", "without": [1, 0, 0, 0, 0], "with": [1, 0, 0, 0, 0]},
+ {"paragraph": "Kobieta w dawnym społeczeństwie nie mogła decydować o sobie. O jej małżeństwie decydowali rodzice i pieniądze.", "without": [1, 1, 0, 0, 1], "with": [1, 0, 1, 0, 1]},
+ {"paragraph": "Prawdziwą przyjaźń poznaje się w nieszczęściu. Przyjaciel zostaje, gdy inni odchodzą.", "without": [0, 0, 1, 0, 1], "with": [1, 1, 1, 1, 0]}
+]

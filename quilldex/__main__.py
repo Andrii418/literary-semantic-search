@@ -11,6 +11,7 @@ from quilldex.store import Store, build_store, read_lines
 DATA = Path("data")
 STORE = DATA / "store"
 BENCHMARK = Path("benchmark")
+WEBSITE = Path("web/public/data")
 VOCABULARY = 36000
 SHARES = (0.4, 0.6, 0.8, 1.0)
 
@@ -174,6 +175,15 @@ def blend(options: argparse.Namespace) -> None:
     encoder.save(DATA / options.name)
 
 
+def quotes(options: argparse.Namespace) -> None:
+    from quilldex.evaluation import quote_rows
+
+    rows = quote_rows(Store(STORE), 200, 7)
+    (BENCHMARK / "quotes.json").write_text(
+        json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n"
+    )
+
+
 def keyword_scores(store: Store, numbers: np.ndarray) -> dict[str, dict[str, float]]:
     from quilldex.evaluation import described_passages, ranking_scores
     from quilldex.keywords import STEM, KeywordIndex
@@ -191,7 +201,7 @@ def keyword_scores(store: Store, numbers: np.ndarray) -> dict[str, dict[str, flo
 
 def measure(options: argparse.Namespace) -> None:
     from quilldex.encoder import Encoder
-    from quilldex.measure import Vectors
+    from quilldex.measure import Vectors, recognition
     from quilldex.measure import measure as measured
 
     store = Store(STORE)
@@ -203,9 +213,12 @@ def measure(options: argparse.Namespace) -> None:
         numbers = np.load(DATA / "vectors" / f"{options.name}_numbers.npy")
         values = np.load(DATA / "vectors" / f"{options.name}.npy", mmap_mode="r")
         inside = store.library[numbers]
-        vectors = Vectors(numbers[inside], values[inside] if not inside.all() else values, len(store))
+        if not inside.all():
+            numbers, values = numbers[inside], values[inside]
+        vectors = Vectors(numbers, values, len(store))
         encoder = Encoder.load(DATA / options.model).to("cuda")
         results[options.name] = measured(store, encoder, vectors, BENCHMARK / "descriptions.json")
+        results[options.name]["recognition"] = recognition(store, encoder, numbers, values)
     path.write_text(json.dumps(results, indent=1), encoding="utf-8", newline="\n")
     print(json.dumps(results[options.name], indent=1))
 
@@ -224,6 +237,44 @@ def search(options: argparse.Namespace) -> None:
     ):
         source = ", ".join(part for part in (found.author, found.title, found.heading) if part)
         print(f"\n{place}. {source}\n{found.text}\n{found.address}")
+
+
+def website(options: argparse.Namespace) -> None:
+    from quilldex import website as site
+    from quilldex.compress import build_index, export_model
+    from quilldex.encoder import QUERY, Encoder
+    from quilldex.themes import marked_themes, shown_themes, theme_vectors
+
+    store = Store(STORE)
+    numbers = np.load(DATA / "vectors" / f"{options.name}_numbers.npy")
+    values = np.load(DATA / "vectors" / f"{options.name}.npy", mmap_mode="r")
+    folder = site.cleared(WEBSITE)
+    owners = np.unique(store.work[numbers], return_inverse=True)[1]
+    index = build_index(values, owners, options.parts, options.details)
+    site.write_index(index, folder)
+    encoder = Encoder.load(DATA / options.model).to("cuda")
+    names, table = shown_themes(store, numbers)
+    marked = marked_themes(store, numbers, table)
+    vectors = theme_vectors(values, marked, encoder.encode(names, QUERY))
+    site.write_themes(vectors @ index.rotation.cpu().numpy(), folder / "themes.bin")
+    export_model(encoder, index.rotation, folder / "model.onnx")
+    site.write_vocabulary(DATA / options.model / "tokenizer.json", folder / "vocabulary.json")
+    english = json.loads(Path(__file__).with_name("themes_en.json").read_text(encoding="utf-8"))
+    content = site.catalogue(store, numbers, names, english)
+    (folder / "catalogue.json").write_text(
+        json.dumps(content, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
+    )
+    lengths = site.write_words(store.texts(numbers), folder)
+    site.write_places(store, numbers, marked, lengths, folder / "places.bin")
+    site.write_texts(store.texts(numbers), folder)
+    counts = {
+        "passages": len(numbers),
+        "works": len(content["works"]),
+        "dimensions": values.shape[1],
+        "parts": options.parts,
+        "details": options.details,
+    }
+    print(site.write_manifest(folder, counts))
 
 
 def main() -> None:
@@ -261,6 +312,7 @@ def main() -> None:
     command.add_argument("model")
     command.add_argument("share", type=float)
     command.add_argument("name")
+    add(quotes, "draw the quotes for the quote check test")
     command = add(measure, "measure search quality on the test set")
     command.add_argument("model")
     command.add_argument("name")
@@ -270,6 +322,11 @@ def main() -> None:
     command.add_argument("--author", default="")
     command.add_argument("--school", action="store_true", help="only school readings")
     command.add_argument("--model", default="final")
+    command = add(website, "write the files that the website downloads")
+    command.add_argument("model")
+    command.add_argument("name")
+    command.add_argument("--parts", type=int, default=48)
+    command.add_argument("--details", type=int, default=96)
     options = parser.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")
     options.action(options)

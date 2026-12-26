@@ -1,0 +1,30 @@
+{
+  "name": "quilldex-web",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "measure": "vite build --ssr scripts/measure.ts --outDir scripts/built/measure --logLevel warn && node scripts/built/measure/measure.js",
+    "examples": "vite build --ssr scripts/examples.ts --outDir scripts/built/examples --logLevel warn && node scripts/built/examples/examples.js"
+  },
+  "dependencies": {
+    "@fontsource-variable/instrument-sans": "^6.0.0",
+    "@fontsource-variable/literata": "^6.0.0",
+    "onnxruntime-web": "^1.31.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

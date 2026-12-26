@@ -1,0 +1,52 @@
+{
+ "version": "5797056eb991",
+ "passages": 493057,
+ "works": 5965,
+ "dimensions": 384,
+ "parts": 48,
+ "details": 96,
+ "chunk": 64,
+ "shards": 4096,
+ "files": {
+  "model": {
+   "path": "model.onnx",
+   "bytes": 36725452
+  },
+  "vocabulary": {
+   "path": "vocabulary.json",
+   "bytes": 706123
+  },
+  "catalogue": {
+   "path": "catalogue.json",
+   "bytes": 1824408
+  },
+  "codes": {
+   "path": "codes.bin",
+   "bytes": 23666736
+  },
+  "centroids": {
+   "path": "centroids.bin",
+   "bytes": 786432
+  },
+  "means": {
+   "path": "means.bin",
+   "bytes": 2314420
+  },
+  "places": {
+   "path": "places.bin",
+   "bytes": 2332750
+  },
+  "themes": {
+   "path": "themes.bin",
+   "bytes": 249600
+  },
+  "texts": {
+   "path": "texts-table.bin",
+   "bytes": 92460
+  },
+  "words": {
+   "path": "words-table.bin",
+   "bytes": 49152
+  }
+ }
+}

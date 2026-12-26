@@ -8,6 +8,7 @@ from tokenizers import Tokenizer
 from tokenizers.models import Unigram
 from transformers import BertConfig, BertModel
 
+from quilldex.compress import Exported, build_index, strip_notes
 from quilldex.encoder import PASSAGE, QUERY, Encoder
 from quilldex.training import blended, contrast, packed
 
@@ -62,3 +63,50 @@ def test_loss_rewards_right_pairs_and_ignores_blocked_ones():
 def test_blending_moves_part_of_the_way():
     start, end = {"a": torch.zeros(2)}, {"a": torch.ones(2)}
     assert blended(start, end, 0.25)["a"].tolist() == [0.25, 0.25]
+
+
+def test_compressed_vectors_stay_recognisable():
+    generator = torch.Generator().manual_seed(3)
+    books = torch.randn(5, 16, generator=generator)
+    centres = torch.randn(20, 16, generator=generator)
+    owners = torch.randint(5, (3000,), generator=generator).sort().values
+    vectors = books[owners] + 0.6 * centres[torch.randint(20, (3000,), generator=generator)]
+    vectors = vectors + 0.05 * torch.randn(3000, 16, generator=generator)
+    vectors = torch.nn.functional.normalize(vectors, dim=-1)
+    index = build_index(vectors.numpy(), owners.numpy(), 4, 8, rounds=8, device="cpu")
+    assert torch.allclose(index.rotation.T @ index.rotation, torch.eye(16), atol=1e-4)
+    assert index.rough.codes.shape == (3000, 4)
+    assert index.fine.codes.shape == (3000, 8)
+    assert index.means.shape == (5, 16)
+    rotated = (vectors @ index.rotation).numpy()
+    means = (index.means * index.scales[:, None])[owners.numpy()]
+    missing = [
+        np.linalg.norm(rotated - close, axis=1).mean()
+        for close in (means, means + index.rough.restored(), index.restored(owners.numpy()))
+    ]
+    assert missing[0] > 2 * missing[1] > 4 * missing[2]
+
+
+def test_exported_model_gives_rotated_vectors(encoder):
+    rotation = torch.linalg.qr(torch.randn(16, 16))[0]
+    exported = Exported(encoder, rotation).eval()
+    ids = encoder.rows(["domlas"], QUERY)
+    with torch.no_grad():
+        vector = exported(torch.tensor(ids))
+    expected = torch.from_numpy(encoder.encode(["domlas"], QUERY)) @ rotation
+    assert torch.allclose(vector, expected, atol=0.02)
+
+
+def test_saved_model_does_not_mention_the_computer_it_was_made_on(tmp_path):
+    onnx = pytest.importorskip("onnx")
+    node = onnx.helper.make_node("Identity", ["ids"], ["vector"], doc_string="/home/author/model.py")
+    node.metadata_props.add(key="stack_trace", value="/home/author/model.py")
+    values = [
+        onnx.helper.make_tensor_value_info(name, onnx.TensorProto.FLOAT, [1]) for name in ("ids", "vector")
+    ]
+    path = tmp_path / "model.onnx"
+    onnx.save(onnx.helper.make_model(onnx.helper.make_graph([node], "graph", values[:1], values[1:])), path)
+    assert b"author" in path.read_bytes()
+    strip_notes(path)
+    assert b"author" not in path.read_bytes()
+    onnx.checker.check_model(path)

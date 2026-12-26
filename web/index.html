@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Quilldex – wyszukiwarka cytatów po sensie</title>
+    <meta
+      name="description"
+      content="Opisz myśl własnymi słowami, a Quilldex znajdzie prawdziwe cytaty z polskiej literatury. Model językowy działa w przeglądarce, bez serwera."
+    />
+    <meta name="theme-color" content="#1d3557" />
+    <meta property="og:title" content="Quilldex – wyszukiwarka cytatów po sensie" />
+    <meta
+      property="og:description"
+      content="Opisz myśl własnymi słowami i znajdź prawdziwy cytat z polskiej literatury. Model działa w przeglądarce."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="%BASE_URL%icon.svg" type="image/svg+xml" />
+    <script>
+      const saved = (() => {
+        try {
+          return localStorage.getItem("quilldex-look");
+        } catch {
+          return null;
+        }
+      })();
+      document.documentElement.dataset.look =
+        saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>Quilldex potrzebuje JavaScriptu. Quilldex needs JavaScript.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

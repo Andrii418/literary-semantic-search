@@ -1,2 +1,6 @@
 * text=auto eol=lf
 *.png binary
+*.bin binary
+*.onnx binary
+web/public/data/** linguist-generated
+benchmark/*.json linguist-generated

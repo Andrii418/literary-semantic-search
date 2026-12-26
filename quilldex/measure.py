@@ -17,6 +17,7 @@ from quilldex.evaluation import (
 )
 from quilldex.pairs import tuning_author, without_names
 from quilldex.store import Store
+from quilldex.themes import marked_themes, recognised, shown_themes, theme_vectors
 from quilldex.tokens import Tokens
 
 
@@ -72,6 +73,21 @@ def measure(store: Store, encoder: Encoder, vectors: Vectors, descriptions: Path
     order = vectors.best(encoder.encode(names, QUERY), 10, test)
     result["themes"] = theme_scores(order, [test[places] for places in themes.values()])
     return result
+
+
+def recognition(
+    store: Store, encoder: Encoder, numbers: np.ndarray, values: np.ndarray, count: int = 3000
+) -> dict[str, float]:
+    names, table = shown_themes(store, numbers)
+    marked = marked_themes(store, numbers, table)
+    foreign = held_out_passages(store)[numbers]
+    known = [found[:0] if other else found for found, other in zip(marked, foreign, strict=True)]
+    vectors = theme_vectors(values, known, encoder.encode(names, QUERY))
+    test = np.flatnonzero(foreign & (np.array([len(found) for found in marked]) > 0))
+    test = np.random.default_rng(1).permutation(test)[:count]
+    queries = encoder.encode([store.text(int(numbers[place])) for place in test], QUERY)
+    wanted = [marked[place] for place in test]
+    return {f"first_{size}": float(recognised(vectors, queries, wanted, size).mean()) for size in (1, 3, 5)}
 
 
 class TuningSet:

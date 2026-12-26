@@ -66,6 +66,23 @@ def quoted_passages(store: Store, numbers: np.ndarray, count: int, seed: int) ->
     return queries, np.array(sources)
 
 
+def quote_rows(store: Store, count: int, seed: int) -> list[dict]:
+    rows = []
+    for inside in (True, False):
+        queries, sources = quoted_passages(store, np.flatnonzero(store.library == inside), count, seed)
+        for query, number in zip(queries, sources, strict=True):
+            work = store.works[store.work[number]]
+            opening = store.text(int(number))[:80]
+            rows.append(
+                {
+                    "quote": query,
+                    "book": work["slug"] if inside else None,
+                    "opening": opening if inside else None,
+                }
+            )
+    return rows
+
+
 def theme_table(store: Store, numbers: np.ndarray, least: int) -> dict[int, np.ndarray]:
     table: dict[int, list[int]] = {}
     for place, number in enumerate(numbers):
