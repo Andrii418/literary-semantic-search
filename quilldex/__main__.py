@@ -205,7 +205,7 @@ def measure(options: argparse.Namespace) -> None:
     from quilldex.measure import measure as measured
 
     store = Store(STORE)
-    path = BENCHMARK / "results.json"
+    path = DATA / "results.json"
     results = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
     if options.name == "words":
         results["words"] = keyword_scores(store, np.flatnonzero(store.library))
