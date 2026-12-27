@@ -13,13 +13,17 @@
 ![React](https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
 
+### [Open the website](https://quilldex.vercel.app)
+
 </div>
 
 Describe a thought in your own words and Quilldex shows passages of Polish books that say it. It
 searches 493,057 passages from 5,965 works by 293 authors. Meanings are compared by a small language
 model, trained further for this project on notes made by the editors of
 [Wolne Lektury](https://wolnelektury.pl/). The model and the compressed index take 69 MB and work inside
-the browser, so there is no server and nothing that you type leaves your device.
+the browser, so there is no backend and nothing that you type leaves your device.
+
+![Passages found for "loneliness in a crowd" with the closest sentence highlighted](docs/search.png)
 
 For example, "ktoś udaje, że nie jest zazdrosny" (someone pretends not to be jealous) finds this passage
 and highlights the sentence that fits best:
@@ -46,7 +50,16 @@ and highlights the sentence that fits best:
 - **Polish and English.** The interface works on desktop and mobile, in light and dark, and with a
   keyboard alone.
 
-## Run it
+<p align="center">
+  <img src="docs/check.png" width="49%" alt="A popular version of a quote compared word by word with the original">
+  <img src="docs/essay.png" width="49%" alt="Motifs and quotes picked for a paragraph of an essay">
+</p>
+
+<p align="center">
+  <img src="docs/phones.png" alt="Search, quote check and quotes for an essay on a phone">
+</p>
+
+## Run it on your computer
 
 The repository contains the finished model and index, so the website needs only
 [Node.js](https://nodejs.org/) 22.12 or newer:
@@ -100,13 +113,16 @@ flowchart LR
    Another 96 bytes per passage are downloaded only for the 60 best candidates, to put them in a better
    order.
 5. **Search.** The browser runs the model in a Web Worker with ONNX Runtime Web, compares the question
-   with every passage and downloads only the texts that it shows. A search takes about 0.15 s on a laptop.
-   After the first visit the model and the index stay in the browser.
+   with every passage and downloads only the texts that it shows. On a laptop a search takes about a quarter
+   of a second, including the download of these texts. After the first visit the model and the index stay in
+   the browser.
 6. **Quote check.** Candidates come from an index of word stems and from the vectors. Each of them is
    aligned with the quote word by word, which shows what was changed, added or left out.
 7. **Motifs.** Every motif has its own vector, made from its name and from the passages that editors
    marked with it. The closest ones are suggested for a paragraph, and passages marked with them move up
    in the results.
+8. **Publishing.** The website is a set of static files. Every push to `main` is tested, built and published
+   by Vercel.
 
 ## Build everything from scratch
 
@@ -168,6 +184,7 @@ web/          the website and the search engine that runs in the browser
 benchmark/    questions and quotes for testing the search
 tests/        tests of the Python part
 licences/     terms of the texts, the model and the index
+docs/         screenshots
 ```
 
 ## Good to know
