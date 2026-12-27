@@ -4,7 +4,7 @@ export interface Option {
   hint?: string;
 }
 
-const plain = (text: string) =>
+export const plain = (text: string) =>
   text
     .toLowerCase()
     .replace(/ł/g, "l")

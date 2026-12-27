@@ -4,12 +4,14 @@ import { About } from "./components/about";
 import { Check } from "./components/check";
 import { Essay } from "./components/essay";
 import { Look, Quill } from "./components/icons";
+import { Scene } from "./components/scene";
 import { Search } from "./components/search";
 import { useCatalogue, useFirstVisit, useManifest, useProgress } from "./hooks";
 import { filled, grouped, texts } from "./i18n";
 import { startingLanguage, startingLook, remember } from "./settings";
 
 const SOURCE = "https://github.com/Andrii418/literary-semantic-search";
+const PORTRAITS = `${SOURCE}/blob/main/licences/portraits.md`;
 const LIBRARY = "https://wolnelektury.pl/";
 
 export function App() {
@@ -87,13 +89,16 @@ export function App() {
       </header>
       <main>
         <div className="intro">
-          <h1>{t.headline}</h1>
-          <p>
-            {filled(t.lead, {
-              passages: manifest ? grouped(manifest.passages, language) : "…",
-              works: manifest ? grouped(manifest.works, language) : "…",
-            })}
-          </p>
+          <div>
+            <h1>{t.headline}</h1>
+            <p>
+              {filled(t.lead, {
+                passages: manifest ? grouped(manifest.passages, language) : "…",
+                works: manifest ? grouped(manifest.works, language) : "…",
+              })}
+            </p>
+          </div>
+          <Scene />
         </div>
         <div className="tabs" role="tablist" onKeyDown={moveTab}>
           {MODES.map((value) => (
@@ -111,20 +116,17 @@ export function App() {
             </button>
           ))}
         </div>
-        <div className="sheet">
-          {MODES.map((value) => (
-            <div
-              key={value}
-              id={`panel-${value}`}
-              role="tabpanel"
-              aria-labelledby={`tab-${value}`}
-              hidden={value !== mode}
-            >
-              {panels[value]}
-            </div>
-          ))}
-          <p className="private">{t.private}</p>
-        </div>
+        {MODES.map((value) => (
+          <div
+            key={value}
+            id={`panel-${value}`}
+            role="tabpanel"
+            aria-labelledby={`tab-${value}`}
+            hidden={value !== mode}
+          >
+            {panels[value]}
+          </div>
+        ))}
         <About language={language} size={size} />
       </main>
       <footer>
@@ -133,7 +135,11 @@ export function App() {
           <a href={LIBRARY} target="_blank" rel="noreferrer">
             Wolne Lektury
           </a>
-          . {t.licences}
+          . {t.licences} {t.portraits}{" "}
+          <a href={PORTRAITS} target="_blank" rel="noreferrer">
+            Wikimedia Commons
+          </a>
+          .
         </p>
         <a href={SOURCE} target="_blank" rel="noreferrer">
           {t.code}

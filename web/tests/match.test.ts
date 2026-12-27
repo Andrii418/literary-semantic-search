@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { align, distance } from "../src/engine/match";
+import { align, borrowed, distance } from "../src/engine/match";
 
 const BOOK = "Litwo! Ojczyzno moja! ty jesteś jak zdrowie;\nIle cię trzeba cenić, ten tylko się dowie,";
 
@@ -50,6 +50,21 @@ describe("align", () => {
   it("gives other texts a low score", () => {
     expect(align("Być albo nie być, oto jest pytanie", BOOK)!.likeness).toBeLessThan(0.5);
     expect(align("…", BOOK)).toBeNull();
+  });
+});
+
+describe("borrowed", () => {
+  const inside = (text: string) => borrowed(text, align("ty jesteś jak zdrowie", text)!);
+
+  it("notices quotation marks around the quote", () => {
+    expect(inside("Zanucił: „ty jesteś jak zdrowie”.")).toBe(true);
+    expect(inside("«…ty jesteś jak zdrowie…» — szepnął")).toBe(true);
+    expect(inside("Szepnął: „Litwo, ty jesteś jak zdrowie!”")).toBe(true);
+  });
+
+  it("ignores quotation marks further away", () => {
+    expect(inside(BOOK)).toBe(false);
+    expect(inside("„Dobrze” — odparł. Ty jesteś jak zdrowie, dodał „cicho”.")).toBe(false);
   });
 });
 

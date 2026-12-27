@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { ageOf, EPOCHS } from "../src/engine/epochs";
 import { epochName, filled, grouped, licenceOf, seconds, texts } from "../src/i18n";
 
 function leaves(value: unknown, path = ""): [string, string][] {
@@ -31,7 +32,14 @@ describe("texts", () => {
   it("translate periods and licences", () => {
     expect(epochName("Romantyzm, Pozytywizm", "en")).toBe("Romanticism, Positivism");
     expect(epochName("Romantyzm", "pl")).toBe("Romantyzm");
+    expect(EPOCHS.filter((name) => epochName(name, "en") === name)).toEqual([]);
     expect(licenceOf("domena publiczna", "en")).toEqual({ name: "public domain", address: undefined });
     expect(licenceOf("CC BY-SA 3.0", "pl").address).toContain("creativecommons.org");
+  });
+
+  it("put periods in order of time", () => {
+    expect(ageOf("Barok")).toBeLessThan(ageOf("Modernizm, Dwudziestolecie międzywojenne"));
+    expect(ageOf("Modernizm, Dwudziestolecie międzywojenne")).toBeLessThan(ageOf("Dwudziestolecie międzywojenne"));
+    expect(ageOf("")).toBeGreaterThan(ageOf("Współczesność"));
   });
 });

@@ -1,9 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { Engine } from "../src/engine/engine";
+import { Library } from "../src/engine/library";
 import { Tokenizer } from "../src/engine/tokenizer";
 import { VectorIndex } from "../src/engine/vectors";
 import { shardOf, stem, words } from "../src/engine/words";
-import { catalogue, library, manifest, TEXTS } from "./sample";
+import { catalogue, library, manifest, packed, places, TEXTS } from "./sample";
 import { toEntry } from "../src/entries";
 
 const codes = Uint8Array.of(0, 1, 2, 0, 1, 2);
@@ -17,7 +18,6 @@ const centroids = new Float32Array(2 * 256 * 4);
   centroids.set([point[0] / 2, point[1] / 2], (256 + code) * 2);
 });
 centroids.set([-3, 0], (2 * 256 + 1) * 2);
-const means = new ArrayBuffer(2 * 4 + 2 * 4);
 const themes = Int8Array.of(127, 0, 0, 0, 0, 127, 0, 0, -127, 0, 0, 0);
 
 const vectors: Record<string, number[]> = { woda: [1, 0, 0, 0], dom: [0, 1, 0, 0], radość: [-1, 0, 0, 0] };
@@ -32,9 +32,9 @@ const encode = async (ids: number[]) => {
   return Float32Array.from(known === undefined ? [0.6, 0.6, 0, 0] : vectors[names[known - 6]]);
 };
 
-function wordFile(number: number): ArrayBuffer {
+function wordFile(number: number, texts: string[]): ArrayBuffer {
   const terms = new Map<string, number[]>();
-  TEXTS.forEach((text, passage) => {
+  texts.forEach((text, passage) => {
     for (const term of new Set(words(text).map(stem))) {
       if (shardOf(term, manifest.shards) === number) terms.set(term, [...(terms.get(term) ?? []), passage]);
     }
@@ -49,15 +49,15 @@ function wordFile(number: number): ArrayBuffer {
   return Uint8Array.from([...head, ...body]).buffer;
 }
 
-const build = (details: number[][]) =>
+const build = (details: number[][], books = library, texts = TEXTS) =>
   new Engine(
     manifest,
-    library,
+    books,
     tokenizer,
-    new VectorIndex(codes, centroids.buffer, means, library.first, 2, 4),
+    new VectorIndex(codes, centroids.buffer, new ArrayBuffer(books.works.length * 8), books.first, 2, 4),
     themes,
     encode,
-    async (number) => wordFile(number),
+    async (number) => wordFile(number, texts),
     async (passages) => new Map(passages.map((passage) => [passage, Uint8Array.from(details[passage])])),
   );
 const engine = build([
@@ -134,6 +134,17 @@ describe("Engine", () => {
     const result = await engine.check("patrzył na ciemną wodę. Nikt go nie wołał, więc wrócił");
     expect(result.verdict).toBe("exact");
     expect(result.source).toMatchObject({ passage: 0, text: `${TEXTS[0]}\n${TEXTS[1]}` });
+  });
+
+  it("names the oldest book with the quote and not the ones that repeat it", async () => {
+    const texts = [TEXTS[0], `Powtarzał cicho: „${TEXTS[0]}”`, TEXTS[0]];
+    const works = ["Współczesność", "Romantyzm", "Romantyzm"].map((epoch) => ({ ...catalogue.works[1], epoch }));
+    const books = new Library(manifest, { ...catalogue, works }, places(), async (number) =>
+      packed(number === 0 ? texts.slice(0, 2).join("\u001e") : texts[2]),
+    );
+    const result = await build([[0, 0], [0, 0], [0, 0]], books, texts).check(TEXTS[0]);
+    expect(result.verdict).toBe("exact");
+    expect(result.source).toMatchObject({ passage: 2 });
   });
 
   it("shows what was changed in a quote", async () => {

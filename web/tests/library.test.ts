@@ -35,6 +35,8 @@ describe("Library", () => {
     expect(flags(library.allowed({ theme: 1 }))).toEqual([1, 1, 0]);
     expect(flags(library.allowed({ theme: 0, author: "Adam Zieliński" }))).toEqual([0, 0, 0]);
     expect(flags(library.allowed({ work: 1 }))).toEqual([0, 0, 1]);
+    expect(flags(library.allowed({ book: "Maria Kowalska: Rzeka" }))).toEqual([1, 1, 0]);
+    expect(flags(library.allowed({ book: "Maria Kowalska: Rzeka", theme: 0 }))).toEqual([1, 0, 0]);
     expect(flags(library.allowed({}, library.bookOf(0)))).toEqual([0, 0, 1]);
   });
 

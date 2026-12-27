@@ -53,6 +53,7 @@ export interface Manifest {
 
 export interface Filter {
   author?: string;
+  book?: string;
   work?: number;
   epoch?: string;
   theme?: number;

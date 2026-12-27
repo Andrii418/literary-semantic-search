@@ -72,6 +72,12 @@ function marked(text: string, parts: Token[], states: MarkedWord["state"][]): Ma
   return result;
 }
 
+const OPENED = /[„“”"«»][\s…—–-]*$/;
+const CLOSED = /^[\s.,;:!?…—–-]*[”“"«»]/;
+
+export const borrowed = (text: string, { start, end }: Pick<Match, "start" | "end">) =>
+  OPENED.test(text.slice(0, start)) || CLOSED.test(text.slice(end));
+
 export function align(quote: string, book: string): Match | null {
   const asked = tokens(quote);
   const real = tokens(book);

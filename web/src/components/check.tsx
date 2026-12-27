@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import type { Place } from "../address";
 import * as engine from "../engine/client";
 import type { Catalogue, Checked, Language, MarkedWord } from "../engine/types";
-import { toEntry } from "../entries";
+import { markOf, toEntry } from "../entries";
 import { useTask } from "../hooks";
 import { filled, grouped, texts } from "../i18n";
 import { Ask, bringUp } from "./ask";
@@ -10,6 +10,7 @@ import { Chips } from "./chips";
 import { EntryView } from "./entry";
 import { Sign } from "./icons";
 import type { PanelProps } from "./panel";
+import { Sheet } from "./sheet";
 import { Status } from "./status";
 
 interface Props extends PanelProps {
@@ -36,6 +37,7 @@ function Words({ words }: { words: MarkedWord[] }) {
 function Verdict({ result, language, catalogue }: { result: Checked; language: Language; catalogue: Catalogue }) {
   const t = texts[language];
   const { verdict, source } = result;
+  const mark = verdict === "partial" ? null : markOf(result.book);
   return (
     <>
       <div className={`verdict verdict-${verdict}`} role="status">
@@ -51,7 +53,7 @@ function Verdict({ result, language, catalogue }: { result: Checked; language: L
         </div>
       </div>
       {source ? (
-        <EntryView entry={toEntry(source, catalogue)} language={language}>
+        <EntryView entry={{ ...toEntry(source, catalogue), mark }} language={language}>
           {verdict !== "exact" && (
             <div className="compared">
               <h4>{t.yourVersion}</h4>
@@ -97,7 +99,7 @@ export function Check({ language, catalogue, progress, place, onGo }: Props) {
 
   const waiting = work.state === "busy";
   return (
-    <>
+    <Sheet language={language}>
       <Ask
         id="quote"
         label={t.checkLabel}
@@ -129,6 +131,6 @@ export function Check({ language, catalogue, progress, place, onGo }: Props) {
           </div>
         )}
       </section>
-    </>
+    </Sheet>
   );
 }

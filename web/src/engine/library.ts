@@ -9,7 +9,7 @@ export async function unpacked(content: ArrayBuffer): Promise<string> {
   return new Response(stream).text();
 }
 
-const bookOf = ({ authors, title }: Work) => `${authors.join(", ")}: ${title.split(/[,.(]/)[0].trim()}`;
+export const bookOf = ({ authors, title }: Pick<Work, "authors" | "title">) => `${authors.join(", ")}: ${title.split(/[,.(]/)[0].trim()}`;
 
 export class Library {
   readonly works: Work[];
@@ -80,11 +80,12 @@ export class Library {
   }
 
   allowed(filter: Filter, without?: string): Uint8Array | null {
-    const { author, work, epoch, theme, school } = filter;
-    if (!author && work === undefined && !epoch && theme === undefined && !school && !without) return null;
+    const { author, book, work, epoch, theme, school } = filter;
+    if (!author && !book && work === undefined && !epoch && theme === undefined && !school && !without) return null;
     const mask = new Uint8Array(this.manifest.passages);
     this.works.forEach((entry, number) => {
       if (this.books[number] === without) return;
+      if (book && this.books[number] !== book) return;
       if (work !== undefined && work !== number) return;
       if (author && !entry.authors.includes(author)) return;
       if (epoch && !entry.epoch.split(", ").includes(epoch)) return;

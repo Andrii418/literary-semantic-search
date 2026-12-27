@@ -2,8 +2,8 @@ import type { Language } from "./engine/types";
 
 const pl = {
   title: "Quilldex – wyszukiwarka cytatów po sensie",
-  headline: "Znajdź cytat po sensie, nie po słowach",
-  lead: "Opisz myśl po swojemu. Quilldex przejrzy {passages} fragmentów z {works} utworów i pokaże prawdziwe cytaty ze źródłem.",
+  headline: "Znajdź cytat po\u00a0sensie, nie\u00a0po\u00a0słowach",
+  lead: "Opisz myśl po swojemu. Quilldex przejrzy {passages} fragmentów z\u00a0{works} utworów i\u00a0pokaże prawdziwe cytaty ze źródłem.",
   language: "Język",
   look: "Zmień jasny lub ciemny wygląd",
   modes: { search: "Znajdź cytat", check: "Sprawdź cytat", essay: "Dobierz cytaty" },
@@ -13,6 +13,9 @@ const pl = {
   searchHint: "np. samotność wśród tłumu ludzi",
   searchButton: "Szukaj",
   firstTime: "Pierwsze wyszukiwanie pobierze {size}\u00a0MB. Potem pliki zostają w przeglądarce.",
+  motifRow: "Zacznij od motywu",
+  shelf: "Szukaj w jednej książce",
+  shelfNote: "Wybierz okładkę, a Quilldex przejrzy tylko tę książkę.",
   exampleShown: "Przykład",
   results: "Najbliższe fragmenty",
   time: "Przeszukane fragmenty: {passages} w {time}\u00a0s",
@@ -90,6 +93,20 @@ const pl = {
   hideAround: "Ukryj kontekst",
   open: "Otwórz książkę w serwisie Wolne Lektury",
   translate: "",
+  close: "Zamknij",
+  maker: "Zrób obrazek",
+  makerTitle: "Cytat jako obrazek",
+  makerText: "Tekst",
+  makerSentence: "Zaznaczone zdanie",
+  makerPassage: "Cały fragment",
+  makerShape: "Kształt",
+  makerShapes: { square: "Kwadrat", tall: "Pionowy", wide: "Poziomy" },
+  makerColor: "Kolor",
+  makerColors: { navy: "Granatowy", cream: "Kremowy", yellow: "Żółty" },
+  makerSave: "Zapisz obrazek",
+  makerCopy: "Kopiuj obrazek",
+  makerShare: "Udostępnij",
+  makerFailed: "Nie udało się zrobić obrazka. Spróbuj ponownie.",
   loading: "Pobieranie modelu i indeksu",
   loaded: "{loaded} z {total}\u00a0MB.",
   loadingNote: "Tylko za pierwszym razem, potem pliki zostają w przeglądarce.",
@@ -115,6 +132,7 @@ const pl = {
   ],
   source: "Utwory oparte na książkach pochodzących z serwisu",
   licences: "Teksty należą do domeny publicznej albo są na licencji podanej przy fragmencie.",
+  portraits: "Portrety autorów są w domenie publicznej i pochodzą z",
   code: "Kod źródłowy",
 };
 
@@ -122,8 +140,8 @@ type Dictionary = typeof pl;
 
 const en: Dictionary = {
   title: "Quilldex – find quotes by meaning",
-  headline: "Find a quote by its meaning, not its words",
-  lead: "Describe a thought your way. Quilldex goes through {passages} passages from {works} Polish literary works and shows real quotes with their source.",
+  headline: "Find quotes by\u00a0meaning, not\u00a0by\u00a0words",
+  lead: "Describe a thought. Quilldex searches {passages} passages from {works} Polish works and shows real quotes with sources.",
   language: "Language",
   look: "Switch between light and dark",
   modes: { search: "Find a quote", check: "Check a quote", essay: "Pick quotes" },
@@ -133,6 +151,9 @@ const en: Dictionary = {
   searchHint: "e.g. loneliness in a crowd",
   searchButton: "Search",
   firstTime: "The first search downloads {size}\u00a0MB. After that the files stay in your browser.",
+  motifRow: "Start from a motif",
+  shelf: "Search in one book",
+  shelfNote: "Choose a cover and Quilldex searches only that book.",
   exampleShown: "Example",
   results: "Closest passages",
   time: "Passages searched: {passages} in {time}\u00a0s",
@@ -205,6 +226,20 @@ const en: Dictionary = {
   hideAround: "Hide context",
   open: "Open the book at Wolne Lektury",
   translate: "Translate",
+  close: "Close",
+  maker: "Make a picture",
+  makerTitle: "Quote as a picture",
+  makerText: "Text",
+  makerSentence: "Highlighted sentence",
+  makerPassage: "Whole passage",
+  makerShape: "Shape",
+  makerShapes: { square: "Square", tall: "Vertical", wide: "Wide" },
+  makerColor: "Colour",
+  makerColors: { navy: "Navy", cream: "Cream", yellow: "Yellow" },
+  makerSave: "Save picture",
+  makerCopy: "Copy picture",
+  makerShare: "Share",
+  makerFailed: "The picture could not be made. Please try again.",
   loading: "Downloading the model and index",
   loaded: "{loaded} of {total}\u00a0MB.",
   loadingNote: "Only the first time, then the files stay in your browser.",
@@ -230,6 +265,7 @@ const en: Dictionary = {
   ],
   source: "Works based on books from",
   licences: "The texts are in the public domain or under the licence given next to the passage.",
+  portraits: "The portraits are in the public domain and come from",
   code: "Source code",
 };
 
@@ -259,8 +295,6 @@ export function licenceOf(name: string, language: Language): { name: string; add
   const licence = licences[name];
   return { name: language === "pl" ? name : (licence?.en ?? name), address: licence?.address };
 }
-
-export const epochNames = Object.keys(epochs);
 
 export function epochName(name: string, language: Language): string {
   return language === "pl" ? name : name.split(", ").map((part) => epochs[part] ?? part).join(", ");

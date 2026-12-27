@@ -43,12 +43,20 @@ and highlights the sentence that fits best:
 - **Quotes for an essay.** Paste a paragraph. Quilldex names its motifs and picks quotes that fit, each
   from a different work.
 - **Real quotes only.** Every result is a passage copied from a book, never generated text.
-- **A source for every result.** Author, title, chapter, licence and a link to the whole book. One click
-  copies the quote with its citation, another shows the text around it.
+- **A source for every result.** Author with a portrait or initials, title, chapter, licence and a link to
+  the whole book. One click copies the quote with its citation, another shows the text around it.
+- **Pictures of quotes.** Any result can become an image with the author's portrait and the source. There
+  are three shapes and three colours, and the file is made on your device, ready to save, copy or share.
+- **Motifs and covers.** The home page starts a search from one of 12 drawn motifs or inside one of 14
+  books on a shelf.
 - **Filters.** School readings, author, work, literary period and one of 650 motifs.
 - **Similar passages.** Any result can start a new search in other books.
 - **Polish and English.** The interface works on desktop and mobile, in light and dark, and with a
   keyboard alone.
+
+<p align="center">
+  <img src="docs/cards.png" alt="Three pictures made from quotes, with portraits of their authors">
+</p>
 
 <p align="center">
   <img src="docs/check.png" width="49%" alt="A popular version of a quote compared word by word with the original">
@@ -56,7 +64,7 @@ and highlights the sentence that fits best:
 </p>
 
 <p align="center">
-  <img src="docs/phones.png" alt="Search, quote check and quotes for an essay on a phone">
+  <img src="docs/phones.png" alt="Home page, results and the shelf with books on a phone">
 </p>
 
 ## Run it on your computer
@@ -117,11 +125,15 @@ flowchart LR
    of a second, including the download of these texts. After the first visit the model and the index stay in
    the browser.
 6. **Quote check.** Candidates come from an index of word stems and from the vectors. Each of them is
-   aligned with the quote word by word, which shows what was changed, added or left out.
+   aligned with the quote word by word, which shows what was changed, added or left out. When several books
+   contain the same words, the oldest one is named as the source, not the ones that repeat it.
 7. **Motifs.** Every motif has its own vector, made from its name and from the passages that editors
    marked with it. The closest ones are suggested for a paragraph, and passages marked with them move up
    in the results.
-8. **Publishing.** The website is a set of static files. Every push to `main` is tested, built and published
+8. **Pictures.** Portraits of authors are cropped, evened out in brightness and mapped to the colours of the
+   website, about 4 KB each. A picture of a quote is drawn on a canvas, which looks for the largest text
+   that fits. Covers, motifs and the bookshelf are drawn in SVG inside the code.
+9. **Publishing.** The website is a set of static files. Every push to `main` is tested, built and published
    by Vercel.
 
 ## Build everything from scratch
@@ -156,6 +168,13 @@ cd web
 npm run examples
 ```
 
+Portraits of authors are downloaded from Wikimedia Commons, which asks programs for contact details:
+
+```
+pip install -e ".[pictures]"
+python -m quilldex portraits --contact you@example.com
+```
+
 The search also works in the terminal, with the full vectors:
 
 ```
@@ -183,7 +202,7 @@ quilldex/     reading books, training, compression, building the files for the w
 web/          the website and the search engine that runs in the browser
 benchmark/    questions and quotes for testing the search
 tests/        tests of the Python part
-licences/     terms of the texts, the model and the index
+licences/     terms of the texts, the model, the index and the portraits
 docs/         screenshots
 ```
 
@@ -196,10 +215,12 @@ docs/         screenshots
 
 ## Data and licences
 
-The code is available under the [MIT licence](LICENSE). Texts, motifs, the model and the index have
-[their own terms](licences/README.md). Works are based on books from
+The code and the drawings are available under the [MIT licence](LICENSE). Texts, motifs, the model, the index
+and the portraits have [their own terms](licences/README.md). Works are based on books from
 [Wolne Lektury](https://wolnelektury.pl/), where each of them is in the public domain, under the
 [Free Art License 1.3](https://artlibre.org/licence/lal/en/) or under
 [CC BY-SA](https://creativecommons.org/licenses/by-sa/4.0/). Every passage on the website shows its author,
 title, licence and a link to the source. The starting model is published under the
-[Apache 2.0 licence](licences/Apache-2.0.txt).
+[Apache 2.0 licence](licences/Apache-2.0.txt). Portraits of authors are in the public domain and come from
+[Wikimedia Commons](https://commons.wikimedia.org/), and [the list](licences/portraits.md) names the source
+of each one.

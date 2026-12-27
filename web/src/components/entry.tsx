@@ -3,6 +3,8 @@ import * as engine from "../engine/client";
 import type { Entry, Language } from "../engine/types";
 import { epochName, licenceOf, texts } from "../i18n";
 import { Copy, Done } from "./icons";
+import { Maker } from "./maker";
+import { Portrait } from "./portrait";
 
 interface Props {
   entry: Entry;
@@ -53,6 +55,7 @@ export function EntryView({ entry, language, onTheme, onSimilar, children }: Pro
   const [copied, setCopied] = useState<"yes" | "no" | null>(null);
   const [around, setAround] = useState<{ before: string[]; after: string[] } | null>(null);
   const [failed, setFailed] = useState(false);
+  const [making, setMaking] = useState(false);
   const timer = useRef(0);
 
   useEffect(() => () => window.clearTimeout(timer.current), []);
@@ -76,18 +79,30 @@ export function EntryView({ entry, language, onTheme, onSimilar, children }: Pro
   return (
     <article className="entry">
       <header className="entry-source">
-        <p className="entry-author">{entry.author}</p>
-        <h3>
-          <a href={bookAddress(entry.slug)} target="_blank" rel="noreferrer" title={t.open}>
-            {entry.title}
-          </a>
-        </h3>
-        {entry.heading && (
-          <p className="entry-heading" title={entry.heading}>
-            {spaced(shortened(entry.heading))}
+        <Portrait authors={entry.author} />
+        <div>
+          <p className="entry-author">{entry.author}</p>
+          <h3>
+            <a href={bookAddress(entry.slug)} target="_blank" rel="noreferrer" title={t.open}>
+              {entry.title}
+            </a>
+          </h3>
+          {entry.heading && (
+            <p className="entry-heading" title={entry.heading}>
+              {spaced(shortened(entry.heading))}
+            </p>
+          )}
+          {entry.epoch && <p className="entry-epoch">{epochName(entry.epoch, language)}</p>}
+          <p className="entry-licence">
+            {licence.address ? (
+              <a href={licence.address} target="_blank" rel="noreferrer license">
+                {licence.name}
+              </a>
+            ) : (
+              licence.name
+            )}
           </p>
-        )}
-        {entry.epoch && <p className="entry-epoch">{epochName(entry.epoch, language)}</p>}
+        </div>
       </header>
       <div className="entry-body">
         {children ?? (
@@ -120,6 +135,9 @@ export function EntryView({ entry, language, onTheme, onSimilar, children }: Pro
             {copied === "yes" ? <Done /> : <Copy />}
             <span aria-live="polite">{copied === "yes" ? t.copied : copied === "no" ? t.copyFailed : t.copy}</span>
           </button>
+          <button type="button" className="plain" aria-haspopup="dialog" onClick={() => setMaking(true)}>
+            {t.maker}
+          </button>
           {!children && (
             <button type="button" className="plain" onClick={toggleAround} aria-expanded={Boolean(around)}>
               {around ? t.hideAround : t.around}
@@ -140,21 +158,13 @@ export function EntryView({ entry, language, onTheme, onSimilar, children }: Pro
               {t.translate}
             </a>
           )}
-          <span className="entry-licence">
-            {licence.address ? (
-              <a href={licence.address} target="_blank" rel="noreferrer license">
-                {licence.name}
-              </a>
-            ) : (
-              licence.name
-            )}
-          </span>
         </div>
         {failed && (
           <p className="problem" role="alert">
             {t.failed}
           </p>
         )}
+        {making && <Maker entry={entry} language={language} onClose={() => setMaking(false)} />}
       </div>
     </article>
   );

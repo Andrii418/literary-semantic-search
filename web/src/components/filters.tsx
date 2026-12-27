@@ -1,6 +1,7 @@
 import { useId, useMemo, useState } from "react";
+import { EPOCHS } from "../engine/epochs";
 import type { Catalogue, Filter, Language } from "../engine/types";
-import { epochName, epochNames, filled, texts } from "../i18n";
+import { epochName, filled, texts } from "../i18n";
 import { Cross, Sliders } from "./icons";
 import { Picker } from "./picker";
 
@@ -47,6 +48,7 @@ export function Filters({ catalogue, language, filter, onChange }: Props) {
   const number = (value: string | undefined) => (value === undefined ? undefined : Number(value));
   const chosen: { key: keyof Filter; name: string }[] = [];
   if (filter.author) chosen.push({ key: "author", name: filter.author });
+  if (filter.book) chosen.push({ key: "book", name: filter.book.slice(filter.book.indexOf(": ") + 2) });
   if (filter.work !== undefined) chosen.push({ key: "work", name: catalogue.works[filter.work].title });
   if (filter.theme !== undefined) chosen.push({ key: "theme", name: catalogue.themes[filter.theme][language] });
   if (filter.epoch) chosen.push({ key: "epoch", name: epochName(filter.epoch, language) });
@@ -97,7 +99,7 @@ export function Filters({ catalogue, language, filter, onChange }: Props) {
           empty={t.noOptions}
           options={authors}
           value={filter.author}
-          onChange={(author) => onChange({ ...filter, author, work: undefined })}
+          onChange={(author) => onChange({ ...filter, author, book: undefined, work: undefined })}
         />
         <Picker
           label={t.work}
@@ -105,7 +107,7 @@ export function Filters({ catalogue, language, filter, onChange }: Props) {
           empty={t.noOptions}
           options={works}
           value={filter.work === undefined ? undefined : String(filter.work)}
-          onChange={(work) => onChange({ ...filter, work: number(work) })}
+          onChange={(work) => onChange({ ...filter, book: undefined, work: number(work) })}
         />
         <Picker
           label={t.motif}
@@ -122,7 +124,7 @@ export function Filters({ catalogue, language, filter, onChange }: Props) {
             onChange={(event) => onChange({ ...filter, epoch: event.target.value || undefined })}
           >
             <option value="">{t.anyEpoch}</option>
-            {epochNames.map((name) => (
+            {EPOCHS.map((name) => (
               <option key={name} value={name}>
                 {epochName(name, language)}
               </option>

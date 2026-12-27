@@ -9,6 +9,7 @@ import { Chips } from "./chips";
 import { EntryView } from "./entry";
 import { Filters } from "./filters";
 import type { PanelProps } from "./panel";
+import { Sheet } from "./sheet";
 import { Status } from "./status";
 
 const LIMIT = 8;
@@ -44,7 +45,7 @@ export function Essay({ language, catalogue, progress }: PanelProps) {
   const chooseTheme = (theme: number) =>
     setFilter({ ...filter, theme: filter.theme === theme ? undefined : theme });
   return (
-    <>
+    <Sheet language={language}>
       <Ask
         id="paragraph"
         tall
@@ -93,6 +94,6 @@ export function Essay({ language, catalogue, progress }: PanelProps) {
           </>
         )}
       </section>
-    </>
+    </Sheet>
   );
 }

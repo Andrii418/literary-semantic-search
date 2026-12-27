@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import type { Found, Mark } from "../src/engine/types";
-import { markSentences, toEntry, workOf } from "../src/entries";
+import { markOf, markSentences, toEntry, workOf } from "../src/entries";
 import { catalogue, TEXTS } from "./sample";
 
 const found = (passage: number, work: number): Found => ({
@@ -20,6 +20,18 @@ describe("entries", () => {
       "Śmiech",
       undefined,
     ]);
+  });
+
+  it("find the place of a checked quote", () => {
+    const words = [
+      { text: "Stał ", state: "outside" as const },
+      { text: "nad", state: "same" as const },
+      { text: " ", state: "outside" as const },
+      { text: "rzeką", state: "changed" as const },
+      { text: ".", state: "outside" as const },
+    ];
+    expect(markOf(words)).toEqual({ start: 5, end: 14 });
+    expect(markOf([])).toBeNull();
   });
 
   it("get their best sentences one by one and keep them for later", async () => {

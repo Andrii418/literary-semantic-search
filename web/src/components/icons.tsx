@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import type { Verdict } from "../engine/types";
+import { FEATHER, VEIN } from "../feather";
 
 function Icon({ size = 18, children }: { size?: number; children: ReactNode }) {
   return (
@@ -22,11 +23,8 @@ function Icon({ size = 18, children }: { size?: number; children: ReactNode }) {
 export function Quill() {
   return (
     <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
-      <path
-        d="M27.5 3.5C17 4 9.3 10.2 7.4 19.6L4 28.5l1.7.7 2.7-6.1c8.7.6 15.6-4.3 17.6-11.2l-4.1.5 5-3.5c.5-1.8.7-3.6.6-5.4Z"
-        fill="currentColor"
-      />
-      <path d="M8.6 21.8C11.5 16 16 11.5 21.5 8.7" fill="none" stroke="var(--cloth)" strokeWidth="1.3" />
+      <path d={FEATHER} fill="currentColor" />
+      <path d={VEIN} fill="none" stroke="var(--cloth)" strokeWidth="1.3" />
     </svg>
   );
 }

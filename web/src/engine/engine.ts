@@ -1,6 +1,7 @@
+import { ageOf } from "./epochs";
 import type { Blocks, Rows } from "./files";
 import { type Library, pieces } from "./library";
-import { align, type Match } from "./match";
+import { align, borrowed, type Match } from "./match";
 import type { Tokenizer } from "./tokenizer";
 import { closeness, closest } from "./themes";
 import type { Answer, Checked, Filter, Found, Manifest, Mark, Picked, Verdict } from "./types";
@@ -38,7 +39,7 @@ export interface Ranked {
   score: number;
 }
 
-const narrowed = ({ author, work }: Filter) => Boolean(author) || work !== undefined;
+const narrowed = ({ author, book, work }: Filter) => Boolean(author || book) || work !== undefined;
 
 function verdictOf(match: Match | undefined): Verdict {
   if (!match) return "missing";
@@ -46,6 +47,17 @@ function verdictOf(match: Match | undefined): Verdict {
   if (match.likeness >= CLOSE) return "close";
   return match.chain >= SOLID ? "partial" : "missing";
 }
+
+interface Aligned {
+  passages: number[];
+  starts: number[];
+  match: Match;
+  age: number;
+  borrowed: boolean;
+}
+
+const surer = (a: Aligned, b: Aligned) =>
+  a.match.likeness - b.match.likeness || b.age - a.age || Number(b.borrowed) - Number(a.borrowed);
 
 interface Located {
   passage: number;
@@ -243,10 +255,13 @@ export class Engine {
       }),
     );
     windows.sort((a, b) => b.shared - a.shared);
-    let best: { passages: number[]; starts: number[]; match: Match } | null = null;
+    let best: Aligned | null = null;
     for (const { passages, starts, text } of windows.slice(0, COMPARED)) {
       const match = align(quote, text);
-      if (match && (!best || match.likeness > best.match.likeness)) best = { passages, starts, match };
+      if (!match) continue;
+      const age = ageOf(this.library.works[this.library.workOf(passages[0])].epoch);
+      const aligned = { passages, starts, match, age, borrowed: borrowed(text, match) };
+      if (!best || surer(aligned, best) > 0) best = aligned;
     }
     if (!best) return null;
     const { passages, starts, match } = best;

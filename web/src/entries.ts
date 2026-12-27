@@ -1,4 +1,4 @@
-import type { Catalogue, Entry, Found, Mark } from "./engine/types";
+import type { Catalogue, Entry, Found, Mark, MarkedWord } from "./engine/types";
 
 type Highlight = (query: string | number, text: string) => Promise<Mark | null>;
 
@@ -20,6 +20,13 @@ export function toEntry(found: Found, catalogue: Catalogue, query?: string | num
     themes: found.themes.map((id) => ({ id, ...catalogue.themes[id] })),
     mark: (query !== undefined && known.get(keyOf(query, found.passage))) || null,
   };
+}
+
+export function markOf(words: MarkedWord[]): Mark | null {
+  const inside = words.flatMap(({ state }, place) => (state === "outside" ? [] : [place]));
+  if (!inside.length) return null;
+  const lengthOf = (count: number) => words.slice(0, count).reduce((sum, { text }) => sum + text.length, 0);
+  return { start: lengthOf(inside[0]), end: lengthOf(inside[inside.length - 1] + 1) };
 }
 
 export async function markSentences(

@@ -12,6 +12,8 @@ DATA = Path("data")
 STORE = DATA / "store"
 BENCHMARK = Path("benchmark")
 WEBSITE = Path("web/public/data")
+PORTRAITS = Path("web/src/portraits")
+CREDITS = Path("licences/portraits.md")
 VOCABULARY = 36000
 SHARES = (0.4, 0.6, 0.8, 1.0)
 
@@ -277,6 +279,12 @@ def website(options: argparse.Namespace) -> None:
     print(site.write_manifest(folder, counts))
 
 
+def portraits(options: argparse.Namespace) -> None:
+    from quilldex.portraits import build
+
+    print(build(DATA / "portraits", PORTRAITS, CREDITS, options.contact))
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(prog="python -m quilldex")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -327,6 +335,8 @@ def main() -> None:
     command.add_argument("name")
     command.add_argument("--parts", type=int, default=48)
     command.add_argument("--details", type=int, default=96)
+    command = add(portraits, "download the portraits of authors and draw them in the website's colours")
+    command.add_argument("--contact", default="", help="e-mail or website for Wikimedia Commons")
     options = parser.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")
     options.action(options)
